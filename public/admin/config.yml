@@ -10,10 +10,20 @@ backend:
 # Draft, In Review and Ready. Publishing merges it into main, which rebuilds the site.
 publish_mode: editorial_workflow
 
-# Uploaded images are saved in public/images. The path written into a page
-# starts with /wiki-trial because GitHub Pages serves the site from that folder.
-media_folder: public/images
-public_folder: /wiki-trial/images
+# Photos go to Cloudflare R2. Internal git storage is off, so a save cannot
+# add a photo binary. Replace the four REPLACE_WITH values, then enter the R2
+# secret in the editor (it must not be written here). scripts/r2-photo-trial.mjs
+# does the same upload from the shell once those values are in the environment.
+# The old git paths were media_folder public/images and public_folder /wiki-trial/images.
+media_libraries:
+  default: false
+  cloudflare_r2:
+    default: true
+    access_key_id: REPLACE_WITH_R2_ACCESS_KEY_ID
+    bucket: wiki-trial-photos
+    account_id: REPLACE_WITH_CLOUDFLARE_ACCOUNT_ID
+    public_url: https://REPLACE_WITH_R2_PUBLIC_HOST
+    prefix: wiki-trial/
 
 output:
   omit_empty_optional_fields: true # Starlight rejects empty optional fields
