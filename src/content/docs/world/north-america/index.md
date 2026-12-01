@@ -1,9 +1,12 @@
 ---
-title: North America
+title: North America 🇺🇸
 description: An overview of North America and the countries covered in this wiki, from Canada to Costa Rica.
 sidebar:
   label: Overview
   order: 0
+  hidden: false
+template: doc
+draft: false
 ---
 
 **North America** is the third-largest continent, covering roughly 24 million square kilometres. It stretches from the Arctic islands of Canada to the narrow land bridge of Central America, and it is bounded by the Arctic, Atlantic and Pacific oceans. Its landscapes range from polar tundra and boreal forest to temperate plains, deserts and tropical rainforest.
