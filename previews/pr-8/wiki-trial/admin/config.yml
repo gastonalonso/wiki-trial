@@ -16,6 +16,14 @@ publish_mode: editorial_workflow
 # does the same upload from the shell once those values are in the environment.
 # The old git paths were media_folder public/images and public_folder /wiki-trial/images.
 media_libraries:
+  # Browser resize on upload. Width is a maximum; smaller images stay as they are.
+  # WebP is the only output format Sveltia encodes. Quality 85 is its default.
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1600
   default: false
   cloudflare_r2:
     default: true
